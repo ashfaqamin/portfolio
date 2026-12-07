@@ -130,7 +130,7 @@
 .hero { padding-top: clamp(36px, 4vw, 64px); }
 .hero__kicker { text-transform: uppercase; color: var(--text-secondary); margin: 0 0 20px; }   /* pair with .h6 */
 .hero__title { margin: 0; }                                                                     /* pair with .display-xl */
-.hero__sub { margin: 22px 0 0; color: var(--text-secondary); }                 /* pair with .lead */
+.hero__sub { max-width: 42ch; margin: 22px 0 0; color: var(--text-secondary); }                 /* pair with .lead */
 .hero__meta { display: flex; flex-wrap: wrap; gap: var(--space-6) 56px; margin-top: clamp(28px, 3.5vw, 48px); }
 .hero__meta dt { font: var(--text-small-strong); color: var(--text-secondary); margin-bottom: var(--space-2); }
 .hero__meta dd { font: var(--text-body); color: var(--text); }
@@ -307,13 +307,14 @@ body:not(.ds-base) .site-nav__in { width: auto; max-width: 100%; margin-inline: 
 .outcomes__lead { margin-top: 16px; }
 .o-agent { margin-top: clamp(48px,6vw,80px); }
 .o-agent:first-of-type { margin-top: clamp(32px,4vw,52px); }
-.o-agent__name { margin: 0 0 clamp(20px,2.5vw,28px); padding-bottom: 14px; border-bottom: 1px solid var(--text); }
+.o-agent__name { margin: 0 0 clamp(18px,2.2vw,24px); }
 .o-avail { margin: 0 0 14px; color: var(--text-secondary); }
 .stats { display: flex; flex-wrap: wrap; gap: clamp(28px,4vw,48px); align-items: baseline; }
 .stat { display: flex; flex-direction: column; gap: 8px; }
 .stat__num { color: var(--text); font-variant-numeric: tabular-nums; line-height: 1; }
-.stat__label { color: var(--text-body); }
+.stat__label { color: var(--text-secondary); }
 .stat--hero { max-width: 34ch; gap: 12px; }
+.stat--hero .stat__note { color: var(--text-secondary); }
 .o-quotes { margin-top: clamp(32px,4vw,48px); }
 .o-quotes__head { margin: 0; }
 .o-quotes .figure-row { align-items: stretch; }
@@ -396,7 +397,10 @@ body:not(.ds-base) .site-nav__in { width: auto; max-width: 100%; margin-inline: 
    (the One Voice purple); emphasis inside the quote is weight-only (<strong>).
    Named generically, not page-specific.
    ===================================================================== */
-.recs { margin-top: clamp(48px, 6vw, 80px); }
+/* The whole block caps at a comfortable reading width and aligns to the page's
+   left edge, so the cards never stretch so wide that the quote leaves dead space
+   beside it. Below the cap the block is fluid and fills the container. */
+.recs { margin-top: clamp(48px, 6vw, 80px); max-width: 1320px; }
 .recs__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; margin: 0 0 clamp(28px, 3vw, 40px); }
 .recs__head > :where(h1, h2, h3, h4) { margin: 0; }
 .recs__more { gap: 7px; }                 /* on a .btn.btn--ghost */
@@ -405,7 +409,7 @@ body:not(.ds-base) .site-nav__in { width: auto; max-width: 100%; margin-inline: 
 @media (max-width: 860px) { .recs__grid { grid-template-columns: 1fr; } }
 
 .rec { display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius-md); padding: clamp(28px, 2.4vw, 40px); box-shadow: var(--shadow-lg); }
-.rec__mark { color: var(--border); line-height: 0; }
+.rec__mark { color: var(--border); margin: 0 0 14px; line-height: 0; }
 .rec__mark svg { width: 34px; height: 34px; }
 .rec__quote p { font: var(--text-body); color: var(--text); margin: 0; }
 .rec__quote p + p { margin-top: var(--space-5); }
@@ -426,3 +430,38 @@ body:not(.ds-base) .site-nav__in { width: auto; max-width: 100%; margin-inline: 
 .rec__name a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 3px; }
 .rec__role { font: var(--text-small); color: var(--text-secondary); margin: 4px 0 0; }
 @media (prefers-reduced-motion: reduce) { .rec__more svg { transition: none; } }
+
+/* ---- outcome hero (88% + sentence) ---- */
+.o-hero { display:flex; align-items:center; gap:clamp(22px,2.6vw,44px); margin-top:clamp(32px,4.5vw,56px); }
+.o-hero__fig { flex:0 0 auto; }
+.o-hero__body { max-width:46ch; }
+.o-hero__num { display:block; font-weight:700; font-size:clamp(72px,10vw,112px); line-height:.9; letter-spacing:-.045em; color:var(--text); font-variant-numeric:tabular-nums; }
+.o-hero__lead { margin:0; }
+.o-hero__sub { margin:14px 0 0; color:var(--text-secondary); }
+/* ---- rollout timeline ---- */
+.o-rollout { margin-top:clamp(52px,6.5vw,88px); }
+.timeline { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; margin-top:clamp(4px,1vw,10px); }
+.timeline__item { position:relative; padding:26px clamp(16px,2vw,28px) 0 0; }
+.timeline__item::before { content:""; position:absolute; top:5px; left:0; right:0; height:1px; background:var(--border); }
+.timeline__item:last-child::before { right:auto; width:11px; }
+.timeline__dot { position:absolute; top:0; left:0; width:11px; height:11px; border-radius:50%; background:var(--text); }
+.timeline__item.is-build .timeline__dot { background:var(--background); border:1.5px solid var(--text-secondary); }
+.timeline__when { display:block; font:var(--text-label); color:var(--text-secondary); margin:0 0 6px; }
+.timeline__what { margin:0; font:var(--text-body-strong); }
+.timeline__note { margin:3px 0 0; color:var(--text-secondary); }
+/* ---- outcome features (3-up) ---- */
+.o-features { margin-top:clamp(52px,6.5vw,88px); }
+.o-features .steps__item .o-feat__num { display:block; margin:4px 0 8px; letter-spacing:-.02em; }
+.o-feat__name { margin:0; color:var(--text-secondary); }
+.o-feat__ctx { margin:0 0 14px; color:var(--text-secondary); }
+.o-feat__ar { margin:0; color:var(--text-secondary); }
+.o-feat__ar b { color:var(--text); font-weight:600; }
+@media (max-width:760px){
+  .o-hero { flex-direction:column; align-items:flex-start; gap:16px; }
+  .o-hero__body { max-width:none; }
+  .timeline { grid-auto-flow:row; grid-auto-columns:auto; }
+  .timeline__item { padding:0 0 22px 24px; }
+  .timeline__item::before { top:0; left:5px; right:auto; width:1px; height:100%; }
+  .timeline__item:last-child::before { height:12px; }
+  .timeline__dot { top:2px; }
+}
